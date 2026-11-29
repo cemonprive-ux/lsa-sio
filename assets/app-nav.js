@@ -65,17 +65,22 @@ if(document.body&&!document.querySelector(".lsa-appnav"))document.body.appendChi
 }
 
 /* Mode appli : notification de mise à jour (compare version.json à la version mémorisée) */
-var UCSS=".lsa-update{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2147483001;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#0f1a33;color:#fff;border-bottom:3px solid #f5b60f;border-radius:12px;box-shadow:0 10px 30px rgba(15,26,51,.35);font-family:'Quicksand',sans-serif;animation:lsaUpd .35s ease both}"+
-".lsa-update .lsa-u-txt{flex:1;min-width:0;font-size:14px;line-height:1.35}.lsa-update strong{display:block;color:#f5b60f;font-size:15px}"+
-".lsa-update button{font-family:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 14px;border:none;border-radius:10px;cursor:pointer;flex-shrink:0}"+
-".lsa-update .lsa-u-go{background:#f5b60f;color:#0f1a33}.lsa-update .lsa-u-x{background:transparent;color:#fff;padding:0 8px;font-size:20px}"+
-"@keyframes lsaUpd{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}@media print{.lsa-update{display:none!important}}";
+var UCSS=".lsa-update{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:rgba(15,26,51,.55);font-family:'Quicksand',sans-serif;animation:lsaFade .25s ease both}"+
+".lsa-u-box{width:100%;max-width:440px;background:#0f1a33;color:#fff;border:2px solid #f5b60f;border-radius:20px;padding:28px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(15,26,51,.5);animation:lsaUpd .3s ease both}"+
+".lsa-u-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#f5b60f;color:#0f1a33;display:flex;align-items:center;justify-content:center}"+
+".lsa-update strong{display:block;color:#f5b60f;font-size:24px;line-height:1.2;margin-bottom:10px}"+
+".lsa-u-txt{font-size:17px;line-height:1.45;color:rgba(255,255,255,.92)}"+
+".lsa-update button{display:block;width:100%;font-family:inherit;font-weight:700;border:none;border-radius:14px;cursor:pointer}"+
+".lsa-update .lsa-u-go{margin-top:22px;min-height:56px;font-size:18px;background:#f5b60f;color:#0f1a33}.lsa-update .lsa-u-go:active{background:#c98f00}"+
+".lsa-update .lsa-u-x{margin-top:8px;min-height:44px;font-size:15px;background:transparent;color:rgba(255,255,255,.75)}"+
+"@keyframes lsaFade{from{opacity:0}to{opacity:1}}@keyframes lsaUpd{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}"+
+"@media(prefers-reduced-motion:reduce){.lsa-update,.lsa-u-box{animation:none}}@media print{.lsa-update{display:none!important}}";
 var KEY="sio-version",shown=false;
 function showUpdate(v,note){
 if(shown||document.querySelector(".lsa-update"))return;shown=true;
 if(!document.getElementById("lsa-update-css")){var st=document.createElement("style");st.id="lsa-update-css";st.textContent=UCSS;(document.head||document.documentElement).appendChild(st)}
-var d=document.createElement("div");d.className="lsa-update";d.setAttribute("role","alert");
-d.innerHTML='<div class="lsa-u-txt"><strong>Mise à jour disponible</strong>'+(note?note.replace(/</g,"&lt;"):"Le site a été mis à jour.")+'</div><button class="lsa-u-go" type="button">Mettre à jour</button><button class="lsa-u-x" type="button" aria-label="Plus tard">×</button>';
+var d=document.createElement("div");d.className="lsa-update";
+d.innerHTML='<div class="lsa-u-box" role="alertdialog" aria-modal="true" aria-labelledby="lsa-u-t"><div class="lsa-u-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></div><strong id="lsa-u-t">Mise à jour disponible</strong><div class="lsa-u-txt">'+(note?note.replace(/</g,"&lt;"):"Le site a été mis à jour.")+'</div><button class="lsa-u-go" type="button">Mettre à jour</button><button class="lsa-u-x" type="button">Plus tard</button></div>';
 d.querySelector(".lsa-u-go").addEventListener("click",function(){try{localStorage.setItem(KEY,v)}catch(e){}var u=location.pathname+(location.search?location.search.replace(/([?&])_v=[^&]*&?/,"$1").replace(/[?&]$/,""):"");u+=(u.indexOf("?")>-1?"&":"?")+"_v="+encodeURIComponent(v)+location.hash;location.replace(u)});
 d.querySelector(".lsa-u-x").addEventListener("click",function(){d.remove();shown=false;try{sessionStorage.setItem("sio-update-later",v)}catch(e){}});
 document.body.appendChild(d);

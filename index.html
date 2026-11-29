@@ -41,11 +41,19 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .hello{background:linear-gradient(135deg,var(--navy) 0%,#243260 60%,var(--blue) 135%);border-radius:14px;padding:14px 16px;color:#fff;border-bottom:3px solid var(--accent)}
 .hello h1{font-size:24px}
 .hello p{color:rgba(255,255,255,.85);margin-top:8px;font-size:15px}
-.resume{display:flex;align-items:center;gap:12px;margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;color:#fff;min-height:44px}
-.resume:hover{color:#fff;background:rgba(255,255,255,.16)}
-.resume small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.resume b{font-weight:600;font-size:15px}
-.resume .g{flex:1;min-width:0}
+/* rubriques dépliantes (accueil) */
+.folds{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.fold{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.fold-h{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border:none;background:transparent;color:var(--navy);text-align:left}
+.fold-h:active{background:#f1ede5}
+.fold-t{flex:1;min-width:0;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.fold-n{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.fold-c{display:flex;color:var(--blue);transition:transform .2s ease}
+.fold.open .fold-c{transform:rotate(90deg)}
+.fold.open .fold-h{border-bottom:1px solid var(--border)}
+.fold-b{display:none;padding:12px;background:var(--bg)}
+.fold.open .fold-b{display:block}
+@media(prefers-reduced-motion:reduce){.fold-c{transition:none}}
 /* chapter list */
 .chs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .ch{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px 8px 8px;color:var(--text);box-shadow:var(--shadow);transition:.2s}
@@ -117,7 +125,6 @@ main{padding:34px 40px 40px}
 .hello h1{font-size:clamp(1.6rem,5vw,2.4rem)}
 .sec{margin:26px 0 12px}
 .hello p{font-size:17px;max-width:640px}
-.resume{max-width:460px}
 .chs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .ch{grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden;align-items:stretch;gap:0}
 .ch .im{width:100%;height:140px;border-radius:0}
@@ -138,7 +145,7 @@ main{padding:34px 40px 40px}
 #pdfv{max-width:900px;padding-bottom:64px}#pdfv canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow);margin-bottom:12px}
 .pdfx,.pdfx:visited{position:fixed;right:14px;bottom:calc(var(--tab) + 16px + env(safe-area-inset-bottom));z-index:25;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--navy-deep)!important;font-weight:700;font-size:15px;border-radius:30px;padding:12px 20px;min-height:46px;box-shadow:var(--shadow-lg)}
 </style>
-<script src="assets/app-nav.js"></script>
+<script src="assets/app-nav.js?v=2026-11-29.1"></script>
 </head>
 <body>
 <div class="app">
@@ -165,10 +172,11 @@ vid:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>
 pod:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
 ppl:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
 leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
+gram:'<path d="M3 19 8 5l5 14M5 14h6"/><circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12v7"/>',
 arr:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',left:'<path d="M15 18l-6-6 6-6"/>',play:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const ic=(n,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-const T={cr:'Compte rendu',oral:'Oral',voc:'Vocabulaire',vid:'Vidéo',pod:'Podcast',art:'Article',pdf:'Support PDF',test:'Test'};
+const T={cr:'Compte rendu',oral:'Oral',voc:'Vocabulaire',vid:'Vidéo',pod:'Podcast',art:'Article',pdf:'Support PDF',test:'Test',gram:'Grammaire'};
 const CR=[
 {k:'cr',t:"'Awkward and humiliating'…",d:"Entraînement guidé en 5 étapes, The Guardian, mai 2026.",h:'ai-interviews-compte-rendu.html'},
 {k:'cr',t:"UK's 'anxious generation'…",d:"Entraînement guidé en 6 étapes, The Guardian, mai 2026.",h:'anxious-generation-compte-rendu.html'},
@@ -189,31 +197,38 @@ const GK=[
 /* Rubrique Tests : à alimenter. Format : {k:'test',t:'Titre',d:'Description',h:'page.html',from:'2026-11-02T09:45:00+01:00'} ; « from » (facultatif) = date d'apparition. */
 const TE=[
 {k:'test',t:'Les temps',d:"Test de grammaire (formes affirmatives et négatives), lundi 30 novembre de 10 h 06 à 11 h 36. Le code d'accès est donné en classe.",h:'https://sio-temps-1.cemonprive.workers.dev',from:'2026-11-30T10:05:00+01:00'}].filter(x=>!x.from||Date.now()>=Date.parse(x.from));
-const ALL=[...CR.map(x=>({...x,ct:'Compte rendu'})),...OR.map(x=>({...x,ct:'Épreuves orales'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TE.map(x=>({...x,ct:'Tests'}))];
-const TABS=[['home','Accueil','home'],['cr','Compte rendu','ess'],['oral','Oral','pod'],['vocabulaire','Vocabulaire','voc'],['culture','Culture G','globe'],['tests','Tests','check']];
+/* Rubrique Grammaire : à alimenter. Format : {k:'gram',t:'Titre',d:'Description',h:'page.html'}. */
+const GR=[];
+const ALL=[...CR.map(x=>({...x,ct:'Compte rendu'})),...OR.map(x=>({...x,ct:'Épreuves orales'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TE.map(x=>({...x,ct:'Tests'})),...GR.map(x=>({...x,ct:'Grammaire'}))];
+const TABS=[['home','Accueil','home'],['cr','Compte rendu','ess'],['oral','Oral','pod'],['vocabulaire','Vocabulaire','voc'],['culture','Culture G','globe'],['tests','Tests','check'],['grammaire','Grammaire','gram']];
 const route=()=>(location.hash.slice(1)||'home').split('/');
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a)try{localStorage.setItem('sio-last',JSON.stringify({t:a.dataset.t,h:a.getAttribute('href')}))}catch(_){}});
-const cls={cr:'ess',oral:'sum',voc:'voc',vid:'vid',pod:'vid',art:'ess',test:'ess'},ico={cr:'ess',oral:'pod',voc:'voc',vid:'vid',pod:'pod',art:'read',test:'check'};
-const row=x=>`<a class="r" href="${x.h}" data-t="${x.t.replace(/"/g,'&quot;')}"><span class="ic ${cls[x.k]}">${ic(ico[x.k],19)}</span><span><small>${T[x.k]}</small><b>${x.t}</b>${x.d?`<em class="dsc">${x.d}</em>`:''}</span><span class="ar">${ic('arr',18,2.4)}</span></a>`;
-const block=(id,title,n,items)=>`<div class="sec"><h2>${title}</h2><a href="#${id}">${n}</a></div><div class="res gridres compact">${items.map(row).join('')}</div>`;
+/* Accueil : rubriques dépliantes (état mémorisé pendant la session) */
+const FK='sio-home-open';
+const openSet=()=>{try{return new Set(JSON.parse(sessionStorage.getItem(FK)||'[]'))}catch(_){return new Set()}};
+document.addEventListener('click',e=>{const b=e.target.closest('.fold-h');if(!b)return;const f=b.parentElement,on=f.classList.toggle('open');b.setAttribute('aria-expanded',on);const s=openSet();on?s.add(f.dataset.f):s.delete(f.dataset.f);try{sessionStorage.setItem(FK,JSON.stringify([...s]))}catch(_){}});
+const cls={cr:'ess',oral:'sum',voc:'voc',vid:'vid',pod:'vid',art:'ess',test:'ess',gram:'sum'},ico={cr:'ess',oral:'pod',voc:'voc',vid:'vid',pod:'pod',art:'read',test:'check',gram:'gram'};
+const row=x=>`<a class="r" href="${x.h}"><span class="ic ${cls[x.k]}">${ic(ico[x.k],19)}</span><span><small>${T[x.k]}</small><b>${x.t}</b>${x.d?`<em class="dsc">${x.d}</em>`:''}</span><span class="ar">${ic('arr',18,2.4)}</span></a>`;
+const fold=(id,title,n,inner,o)=>`<section class="fold${o.has(id)?' open':''}" data-f="${id}"><button class="fold-h" type="button" aria-expanded="${o.has(id)}" aria-controls="f-${id}"><span class="fold-t">${title}</span><span class="fold-n">${n}</span><span class="fold-c">${ic('arr',18,2.4)}</span></button><div class="fold-b" id="f-${id}">${inner}</div></section>`;
+const block=(id,title,n,items,o)=>fold(id,title,n,`<div class="res gridres compact">${items.map(row).join('')}</div>`,o);
 const foot=`<footer class="foot"><img class="l" src="assets/lsa-logo.png" alt="Logo LSA"><span>Lycée Sidoine Apollinaire · M. Blanchet</span><div class="visit-count" id="visitCount"></div></footer>`;
 const V={
-home(){let l=null;try{l=JSON.parse(localStorage.getItem('sio-last'))}catch(_){}
-return `<section class="hello"><h1>BTS SIO <span>Toolbox</span></h1>${l?`<a class="resume" href="${l.h}"><span class="g"><small>Reprendre</small><b>${l.t}</b></span>${ic('play',20,2.4)}</a>`:''}</section>
-${block('cr','Le CR pas à pas','3 fiches',CR)}${block('oral','Épreuves orales','4 sujets',OR)}${block('vocabulaire','Vocabulaire','3 fiches',VO)}
-<div class="sec"><h2>Aussi</h2></div><div class="tiles">
+home(){const o=openSet();
+return `<section class="hello"><h1>BTS SIO <span>Toolbox</span></h1></section>
+<div class="folds">${block('cr','Le CR pas à pas',CR.length+' fiches',CR,o)}${block('oral','Épreuves orales',OR.length+' sujets',OR,o)}${block('vocabulaire','Vocabulaire',VO.length+' fiches',VO,o)}
+${fold('aussi','Aussi','2 liens',`<div class="tiles">
 <a class="tile" href="#culture"><span class="ic">${ic('globe')}</span><b>General Knowledge</b></a>
-<a class="tile" href="https://1cours1bot.fr" target="_blank" rel="noopener"><span class="ic bot"><img src="assets/1cours1bot-logo.png" alt=""></span><b>1cours1bot</b></a></div>`},
+<a class="tile" href="https://1cours1bot.fr" target="_blank" rel="noopener"><span class="ic bot"><img src="assets/1cours1bot-logo.png" alt=""></span><b>1cours1bot</b></a></div>`,o)}</div>`},
 cr(){return `<h1>Le CR pas à pas</h1><p class="lead">Entraînements guidés pour rédiger en français le compte rendu d'un article de presse anglais.</p><div class="res" style="margin-top:16px">${CR.map(row).join('')}</div>`},
 oral(){const o=OR.find(x=>x.id===route()[1]);if(o&&route()[2]==='pdf')return `<a class="backl" href="#oral/${o.id}">${ic('left',16,2.4)}${o.t}</a><div id="pdfv" data-src="${o.pdf}"><p class="empty">Chargement du PDF…</p></div><a class="pdfx" href="#oral/${o.id}">${ic('x',18,2.6)}Fermer le PDF</a>`;if(o)return `<a class="backl" href="#oral">${ic('left',16,2.4)}Épreuves orales</a><h1>${o.t}</h1><p class="lead">Entraînement à l'oral : le support PDF et la vidéo.</p><a class="pdfb" href="#oral/${o.id}/pdf">${ic('read',18)}Consulter le PDF</a><div class="vbox">${o.emb?`<iframe title="${o.t}" src="${o.emb}" allow="fullscreen" allowfullscreen sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`:`<video src="${o.mp4}" controls playsinline preload="metadata"></video>`}</div>`;
 return `<h1>Épreuves orales</h1><p class="lead">Sujets d'entraînement à l'oral : un support PDF et une vidéo pour chaque entraînement.</p><div class="res" style="margin-top:16px">${OR.map(row).join('')}</div>`},
 vocabulaire(){return `<h1>Vocabulaire</h1><p class="lead">Flashcards, QCM en contexte et phrases à compléter.</p><div class="res" style="margin-top:16px">${VO.map(row).join('')}</div>`},
 culture(){const gs=[...new Set(GK.map(x=>x.g))];return `<h1>General Knowledge</h1>${gs.map(g=>`<div class="sec"><h2>${g}</h2></div><div class="res gridres">${GK.filter(x=>x.g===g).map(row).join('')}</div>`).join('')}`},
 tests(){return `<h1>Tests</h1><p class="lead">Évaluations et entraînements en ligne.</p>`+(TE.length?`<div class="res" style="margin-top:16px">${TE.map(row).join('')}</div>`:`<p class="empty">Cette rubrique sera bientôt alimentée.</p>`)},
+grammaire(){return `<h1>Grammaire</h1><p class="lead">Leçons et exercices de grammaire anglaise.</p>`+(GR.length?`<div class="res" style="margin-top:16px">${GR.map(row).join('')}</div>`:`<p class="empty">Cette rubrique sera bientôt alimentée.</p>`)},
 recherche(){return `<h1>Recherche</h1><label class="sbox" style="margin-top:16px">${ic('search')}<input id="q" type="search" placeholder="Compte rendu, oral, vocabulaire…" autocomplete="off"></label><div id="out" class="res" style="margin-top:14px"></div>`}
 };
 function chrome(cur){
-const SH={cr:'CR',vocabulaire:'Vocab.'};document.getElementById('tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,22)}${SH[k]||l}</a>`).join('')+`<a href="https://1cours1bot.fr" target="_blank" rel="noopener" aria-label="1cours1bot"><img class="tbot" src="assets/1c1b-icon.png" alt="">1c1b</a>`;
+const SH={cr:'CR',vocabulaire:'Vocab.',grammaire:'Gramm.'};document.getElementById('tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,22)}${SH[k]||l}</a>`).join('');
 document.getElementById('top').innerHTML=`<img src="assets/lsa-logo.png" alt=""><div class="tt"><b>BTS SIO</b><small>LSA Toolbox · M. Blanchet</small></div><a class="ib" href="#recherche" aria-label="Rechercher">${ic('search',22)}</a>`;
 document.getElementById('side').innerHTML=`<div class="brand"><img src="assets/lsa-logo.png" alt=""><div><b>BTS SIO</b><small>LSA Toolbox · M. Blanchet</small></div></div>
 <nav>${[...TABS,['recherche','Recherche','search']].map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,19)}${l}</a>`).join('')}</nav>
