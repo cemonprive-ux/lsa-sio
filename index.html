@@ -198,7 +198,7 @@ const GK=[
 const TE=[
 {k:'test',t:'Les temps',d:"Test de grammaire (formes affirmatives et négatives), lundi 30 novembre de 10 h 06 à 11 h 36. Le code d'accès est donné en classe.",h:'https://sio-temps-1.cemonprive.workers.dev',from:'2026-11-30T10:05:00+01:00'}].filter(x=>!x.from||Date.now()>=Date.parse(x.from));
 /* Rubrique Grammaire : à alimenter. Format : {k:'gram',t:'Titre',d:'Description',h:'page.html'}. */
-const GR=[];
+const GR=[{k:'gram',t:'Coach de grammaire',d:'Leçons animées et exercices de grammaire anglaise (niveau B2) : choisis un point, révise la leçon, puis entraîne-toi.',h:'coach-grammaire.html'}];
 const ALL=[...CR.map(x=>({...x,ct:'Compte rendu'})),...OR.map(x=>({...x,ct:'Épreuves orales'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TE.map(x=>({...x,ct:'Tests'})),...GR.map(x=>({...x,ct:'Grammaire'}))];
 const TABS=[['home','Accueil','home'],['cr','Compte rendu','ess'],['oral','Oral','pod'],['vocabulaire','Vocabulaire','voc'],['culture','Culture G','globe'],['tests','Tests','check'],['grammaire','Grammaire','gram']];
 const route=()=>(location.hash.slice(1)||'home').split('/');
