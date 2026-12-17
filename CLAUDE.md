@@ -38,6 +38,9 @@ serveur de test Cloudflare, ou évaluation intégrée à une page du site) appli
   permanent « Incident signalé à l'enseignant : <nature> · N incidents au total » ;
 - écran maintenu allumé, filigrane au nom de l'élève ; console enseignant : natures, durées, incident en cours, alerte
   au-delà de 2 incidents ;
+- console enseignant : alerte sonore à chaque nouvel incident (module `alerte-console.js`, même référence : trois bips,
+  bandeau rouge « Nouvel incident : NOM (nature) », 🔔 dans le titre de l'onglet, bouton « Alerte sonore »,
+  actualisation toutes les 5 s pendant le test) ; pas de sirène sur le téléphone de l'élève ;
 - rappeler à l'enseignant l'essai réel avant un test noté (Android dont Samsung, iPhone, ordinateur).
 
 Modifier ce fichier ne change pas le site : ne pas toucher à `version.json` pour cela.
