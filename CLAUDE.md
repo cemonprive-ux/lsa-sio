@@ -44,3 +44,14 @@ serveur de test Cloudflare, ou évaluation intégrée à une page du site) appli
 - rappeler à l'enseignant l'essai réel avant un test noté (Android dont Samsung, iPhone, ordinateur).
 
 Modifier ce fichier ne change pas le site : ne pas toucher à `version.json` pour cela.
+
+## Écran d'accès (identification des étudiants, 23/12/2026)
+
+Toutes les pages (sauf `coach-grammaire.html` et la redirection `oraux-bts-sio.html`) chargent `assets/auth-gate.js`
+avant `assets/app-nav.js`. Le script interroge le Worker Cloudflare `lsa-sio-acces`
+(https://lsa-sio-acces.cemonprive.workers.dev, base D1 `lsa-sio-acces`, classe « BTS SIO »), sur le modèle de la web app DSCG.
+Console enseignant « SIO-Prof » : https://lsa-sio-acces.cemonprive.workers.dev/prof (ajout, import, suppression,
+réinitialisation des codes, journaux). Sources du Worker : dossier `worker-acces/` (ne change pas le site : pas de
+`version.json` pour une modification limitée à ce dossier). Secrets `ADMIN_PASSWORD` et `HASH_SECRET` : uniquement dans
+Cloudflare, jamais dans le dépôt. Toute nouvelle page HTML du site doit inclure
+`<script src="assets/auth-gate.js?v=1"></script>` juste avant le script `app-nav.js`.
