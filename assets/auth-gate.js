@@ -14,25 +14,44 @@ if(pm){localStorage.setItem(KEY,pm[1]);history.replaceState(null,"",location.pat
 de.classList.add("lsa-lock");
 var css=document.createElement("style");
 css.textContent="html.lsa-lock body{visibility:hidden!important}html.lsa-lock{overflow:hidden}"+
-"#lg{position:fixed;inset:0;z-index:2147483647;visibility:visible!important;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(135deg,#3a6fb8 0%,#2d5fa6 45%,#1a2744 100%);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#2a2520;display:flex;align-items:flex-start;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}"+
-"#lg *{box-sizing:border-box}#lg .box{width:100%;max-width:380px;margin:auto 0}"+
-"#lg .logo{display:block;width:92px;height:92px;border-radius:20px;margin:0 auto 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}"+
-"#lg h1{color:#fff;text-align:center;font-size:24px;margin:0 0 4px;letter-spacing:.02em}"+
-"#lg .sub{color:rgba(255,255,255,.92);text-align:center;margin:0 0 20px;font-size:15px}"+
-"#lg .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.22)}"+
-"#lg .card h2{font-size:17px;margin:0 0 12px;color:#1a2744}"+
-"#lg .tile{display:block;width:100%;text-align:center;font:inherit;font-size:20px;font-weight:700;letter-spacing:.04em;color:#1a3d73;background:#e6eef9;border:2px solid #2d5fa6;border-radius:14px;padding:16px;margin:0 0 10px;cursor:pointer}"+
-"#lg select,#lg input{font:inherit;width:100%;border:1.5px solid #ddd5c5;border-radius:10px;padding:12px;background:#fff;color:#2a2520;margin:0 0 10px}"+
-"#lg input.code{text-align:center;font-size:26px;letter-spacing:.5em;-webkit-text-security:disc}"+
-"#lg label{display:block;font-size:13px;color:#6f6555;margin:0 0 4px}"+
-"#lg .btn{display:block;width:100%;font:inherit;font-weight:700;color:#fff;background:#1a2744;border:0;border-radius:12px;padding:14px;cursor:pointer}"+
-"#lg .btn[disabled]{opacity:.4;cursor:not-allowed}"+
-"#lg .lnk{display:block;width:100%;background:none;border:0;font:inherit;font-size:14px;color:#6f6555;margin-top:10px;padding:6px;cursor:pointer;text-decoration:underline}"+
-"#lg .msg{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-size:14.5px}"+
+/* Style en relief : même matière bleue partout, ombre bleu nuit en bas à droite, lumière en haut à gauche */
+"#lg{--up:-7px -7px 16px rgba(122,170,235,.34),8px 10px 22px rgba(15,26,51,.42);--up-s:-3px -3px 8px rgba(122,170,235,.36),4px 5px 11px rgba(15,26,51,.42);--in:inset 5px 6px 12px rgba(15,26,51,.42),inset -4px -4px 10px rgba(122,170,235,.3);position:fixed;inset:0;z-index:2147483647;visibility:visible!important;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(150deg,#3a6fb8 0%,#2d5fa6 60%,#28569a 100%);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}"+
+"#lg *{box-sizing:border-box}#lg button,#lg input,#lg select{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;border:0;margin:0}"+
+"#lg .box{width:100%;max-width:390px;margin:auto 0;padding:24px 22px 26px;border-radius:44px;background:linear-gradient(150deg,#386db6,#2d5fa6 70%);box-shadow:-10px -10px 26px rgba(122,170,235,.32),14px 18px 38px rgba(15,26,51,.48)}"+
+"#lg :focus-visible{outline:3px solid #f5b60f;outline-offset:3px}"+
+"#lg .lg-seg{display:flex;width:100%;max-width:270px;margin:0 auto 22px;padding:4px;border-radius:999px;box-shadow:var(--in)}"+
+"#lg .lg-seg button{flex:1;min-height:44px;padding:0 8px;border-radius:999px;background:none;font-size:15px;font-weight:500;color:rgba(255,255,255,.86);cursor:pointer}#lg .lg-seg button[disabled]{cursor:default}"+
+"#lg .lg-seg .lg-on{background:#3a6fb8;color:#fff;font-weight:700;box-shadow:var(--up-s)}"+
+"#lg .lg-ring{position:relative;width:164px;height:164px;margin:0 auto 18px;border-radius:50%;box-shadow:var(--in);display:flex;align-items:center;justify-content:center}"+
+"#lg .lg-knob{width:108px;height:108px;border-radius:50%;background:linear-gradient(145deg,#3f75bf,#2d5fa6);box-shadow:var(--up);display:flex;align-items:center;justify-content:center}"+
+"#lg .lg-knob img{display:block;width:62px;height:62px;border-radius:15px}"+
+"#lg svg{display:block;flex:none}#lg .lg-arc{position:absolute;inset:0;width:100%;height:100%;transform:rotate(90deg);pointer-events:none}#lg .lg-arc circle{fill:none;stroke:#f5b60f;stroke-linecap:round;transition:stroke-dashoffset .35s ease}"+
+"#lg h1{color:#fff;text-align:center;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0 0 4px}"+
+"#lg .sub{color:rgba(255,255,255,.9);text-align:center;margin:0 0 20px;font-size:16px}"+
+"#lg h2{font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:0 0 14px;color:#fff;text-align:center}"+
+"#lg .tile{display:block;width:100%;min-height:64px;text-align:center;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(145deg,#3f75bf,#2d5fa6);border-radius:999px;padding:14px 20px;margin:0 0 16px;cursor:pointer;box-shadow:var(--up)}"+
+"#lg .tile:active{box-shadow:var(--in)}"+
+"#lg .lg-fld{position:relative;display:flex;align-items:center;margin:0 0 16px;border-radius:999px;box-shadow:var(--in)}#lg .lg-fld:focus-within{outline:2px solid #f5b60f;outline-offset:1px}"+
+"#lg .lg-fld>svg{position:absolute;pointer-events:none}#lg .lg-fld .lg-ic{left:22px}#lg .lg-fld .lg-ch{right:20px}"+
+"#lg .lg-fld label{position:absolute;left:58px;top:10px;font-size:13px;line-height:1.2;color:rgba(255,255,255,.9);pointer-events:none}"+
+"#lg .lg-fld select,#lg .lg-fld input{width:100%;height:68px;padding:24px 44px 6px 58px;border-radius:999px;background:transparent;font-size:17px;font-weight:600;color:#fff;outline:0;text-overflow:ellipsis}"+
+"#lg .lg-fld select{cursor:pointer}#lg .lg-fld option{color:#2a2520;background:#fff}"+
+"#lg .lg-fld input.code{font-size:24px;letter-spacing:.42em;-webkit-text-security:disc}"+
+"#lg .btn{display:block;width:100%;min-height:56px;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(145deg,#22335a,#1a2744);border-radius:999px;padding:14px 20px;cursor:pointer;box-shadow:var(--up)}"+
+"#lg .btn:active{box-shadow:inset 4px 5px 12px rgba(0,0,0,.5)}#lg .btn[disabled]{background:none;box-shadow:var(--in);color:rgba(255,255,255,.72);cursor:not-allowed}"+
+"#lg .lg-go{display:block;margin:2px auto 0;padding:0 10px;background:none;font-weight:700;font-size:16px;cursor:pointer;border-radius:26px}"+
+"#lg .lg-go .lg-rd{position:relative;display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:0 auto 4px}"+
+"#lg .lg-go .lg-kn{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:linear-gradient(145deg,#22335a,#1a2744);box-shadow:var(--up)}"+
+"#lg .lg-go:active .lg-kn{box-shadow:inset 4px 5px 12px rgba(0,0,0,.5)}#lg .lg-go[disabled]{cursor:not-allowed;color:rgba(255,255,255,.8)}#lg .lg-go[disabled] .lg-kn{background:linear-gradient(145deg,#3f75bf,#2d5fa6)}"+
+"#lg .lnk{display:block;width:100%;min-height:44px;background:none;font-size:15px;color:rgba(255,255,255,.92);margin-top:10px;padding:6px;cursor:pointer;text-decoration:underline}"+
+"#lg .msg{margin:0 0 16px;padding:12px 18px;border-radius:22px;font-size:15px}"+
 "#lg .msg.err{background:#fbe4e1;color:#8c2019}#lg .msg.info{background:#e6eef9;color:#1a3d73}"+
-"#lg .hint{font-size:13px;color:#6f6555;margin:-2px 0 12px}"+
-"#lg .warn p{margin:0 0 10px;font-size:15.5px}#lg .warn .chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px;cursor:pointer}"+
-"#lg .warn .chk input{width:22px;height:22px;margin:2px 0 0;flex:none}"+
+"#lg .hint{font-size:14.5px;color:rgba(255,255,255,.9);margin:0 0 16px;text-align:center}"+
+"#lg .warn p{margin:0 0 12px;font-size:16px}#lg .warn .chk{display:flex;gap:14px;align-items:center;margin:18px 0;padding:14px 18px;border-radius:26px;box-shadow:var(--in);font-size:15px;cursor:pointer}"+
+"#lg .warn .chk input{position:relative;width:30px;height:30px;flex:none;border-radius:10px;border:2px solid rgba(255,255,255,.85);background:#3a6fb8;box-shadow:var(--up-s);cursor:pointer}#lg .warn .chk input:checked{background:#f5b60f;border-color:#f5b60f}"+
+"#lg .warn .chk input:checked:after{content:'';position:absolute;left:9px;top:3px;width:6px;height:13px;border:solid #0f1a33;border-width:0 3px 3px 0;transform:rotate(45deg)}"+
+"@media(max-height:760px){#lg .box{padding:18px 20px 20px}#lg .lg-seg{margin-bottom:14px}#lg .lg-ring{width:124px;height:124px;margin-bottom:12px}#lg .lg-knob{width:82px;height:82px}#lg .lg-knob img{width:48px;height:48px;border-radius:12px}#lg h1{font-size:27px}#lg .sub{margin-bottom:14px;font-size:15px}#lg .lg-fld{margin-bottom:12px}#lg .lg-fld select,#lg .lg-fld input{height:62px;padding-top:22px}}"+
+"@media(prefers-reduced-motion:reduce){#lg .lg-arc circle{transition:none}}"+
 "#lsa-logout{text-align:center;margin:26px 0 96px;font-size:13px}#lsa-logout button{background:none;border:0;color:#6f6555;text-decoration:underline;font:inherit;cursor:pointer;padding:8px}";
 (document.head||de).appendChild(css);
 
@@ -88,18 +107,30 @@ function addLogout(nom){
 
 /* ---------- écran de connexion ---------- */
 var S={};
-function shell(inner){
+function arc(r,w,pct,id){return'<svg class="lg-arc" viewBox="0 0 100 100" aria-hidden="true"><circle'+(id?' id="'+id+'"':'')+' cx="50" cy="50" r="'+r+'" stroke-width="'+w+'" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="'+(100-pct)+'"'+(pct?'':' style="opacity:0"')+'/></svg>'}
+function setArc(id,pct){var c=document.getElementById(id);if(c){c.style.strokeDashoffset=100-pct;c.style.opacity=pct?1:0}}
+var LOCK='<svg class="lg-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="3.2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1M12 15v2"/></svg>',
+USER='<svg class="lg-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>',
+CHEV='<svg class="lg-ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+ARROW='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function codeFld(id,lab){return'<div class="lg-fld">'+LOCK+'<label for="'+id+'">'+lab+'</label><input class="code" id="'+id+'" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off"></div>'}
+/* step : 1 = choix de la classe, 2 = nom et code, 0 = écran de texte (sans anneau) */
+function shell(inner,step){
   var o=document.getElementById("lg");
   if(!o){o=document.createElement("div");o.id="lg";(document.body||de).appendChild(o)}
-  o.innerHTML='<div class="box"><img class="logo" src="assets/sio-icon-192.png" alt=""><h1>LSA SIO</h1><p class="sub">Accès réservé aux étudiants</p>'+inner+'</div>';
+  o.innerHTML='<div class="box">'+(step?
+    '<div class="lg-seg"><button type="button" id="sg1"'+(step===1?' class="lg-on" aria-current="step"':'')+'>Ma classe</button><button type="button"'+(step===2?' class="lg-on" aria-current="step"':' disabled')+'>Mon compte</button></div>'+
+    '<div class="lg-ring">'+arc(41.500,3,step===1?22:45,"ra")+'<div class="lg-knob"><img src="assets/sio-icon-192.png" alt=""></div></div><h1>LSA SIO</h1><p class="sub">Accès réservé aux étudiants</p>':'')+inner+'</div>';
+  if(step===2)o.querySelector("#sg1").onclick=function(){login(null)};
+  o.scrollTop=0;
   return o;
 }
 function login(opt){
   S.opt=opt||null;
   if(!document.body){document.addEventListener("DOMContentLoaded",function(){login(opt)});return}
   var banner=opt&&opt.msg?'<p class="msg '+(opt.kind==="info"?"info":"err")+'">'+esc(opt.msg)+'</p>':"";
-  if(opt&&opt.retry){var o=shell('<div class="card">'+banner+'<button class="btn" id="rt">Réessayer</button></div>');o.querySelector("#rt").onclick=function(){check()};return}
-  var o=shell('<div class="card">'+banner+'<h2>Choisis ta classe</h2><div id="tiles"><p class="hint">Chargement…</p></div></div>');
+  if(opt&&opt.retry){var o=shell('<div class="card">'+banner+'<button class="btn" id="rt">Réessayer</button></div>',1);o.querySelector("#rt").onclick=function(){check()};return}
+  var o=shell('<div class="card">'+banner+'<h2>Choisis ta classe</h2><div id="tiles"><p class="hint">Chargement…</p></div></div>',1);
   get("/api/classes").then(function(j){
     var box=o.querySelector("#tiles");
     if(!j.classes){box.innerHTML='<p class="msg err">Connexion au serveur impossible.</p><button class="btn" id="rt2">Réessayer</button>';box.querySelector("#rt2").onclick=function(){login(S.opt)};return}
@@ -109,25 +140,24 @@ function login(opt){
 }
 function classe(c){
   S.classe=c;
-  var o=shell('<div class="card"><h2>'+esc(c)+'</h2><p class="hint">Chargement…</p></div>');
+  var o=shell('<div class="card"><h2>'+esc(c)+'</h2><p class="hint">Chargement…</p></div>',2);
   get("/api/eleves?classe="+encodeURIComponent(c)).then(function(j){
     if(!j.eleves){login({msg:"Connexion au serveur impossible.",kind:"err"});return}
     S.eleves=j.eleves;
     var opts='<option value="">Choisis ton nom</option>'+j.eleves.map(function(e){return'<option value="'+e.id+'">'+esc(e.nom)+'</option>'}).join("");
-    o=shell('<div class="card"><h2>'+esc(c)+'</h2><label for="lgs">Ton nom</label><select id="lgs">'+opts+'</select><div id="lgp"></div><button class="lnk" id="bk">← Changer de classe</button></div>');
-    o.querySelector("#bk").onclick=function(){login(null)};
+    o=shell('<div class="card"><h2>'+esc(c)+'</h2><div class="lg-fld">'+USER+'<label for="lgs">Ton nom</label><select id="lgs">'+opts+'</select>'+CHEV+'</div><div id="lgp"></div></div>',2);
     o.querySelector("#lgs").onchange=function(){pick(+this.value)};
   });
 }
 function pick(id){
   var o=document.getElementById("lg"),p=o.querySelector("#lgp");
   var e=(S.eleves||[]).filter(function(x){return x.id===id})[0];
-  if(!e){p.innerHTML="";return}
-  S.id=id;S.nom=e.nom;
+  if(!e){p.innerHTML="";setArc("ra",45);return}
+  S.id=id;S.nom=e.nom;setArc("ra",70);
   if(e.actif){
-    p.innerHTML='<label for="lgc">Ton code (4 chiffres)</label><input class="code" id="lgc" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off"><p class="msg err" id="lge" style="display:none"></p><button class="btn" id="lgo" disabled>Se connecter</button>';
+    p.innerHTML=codeFld("lgc","Ton code (4 chiffres)")+'<p class="msg err" id="lge" role="alert" style="display:none"></p><button type="button" class="lg-go" id="lgo" disabled><span class="lg-rd">'+arc(46,3.500,0,"ga")+'<span class="lg-kn">'+ARROW+'</span></span>Se connecter</button>';
     var c=p.querySelector("#lgc"),b=p.querySelector("#lgo");
-    c.oninput=function(){c.value=c.value.replace(/\D/g,"").slice(0,4);b.disabled=c.value.length!==4};
+    c.oninput=function(){c.value=c.value.replace(/\D/g,"").slice(0,4);b.disabled=c.value.length!==4;setArc("ga",c.value.length*25);if(!b.disabled&&b.scrollIntoView)b.scrollIntoView({block:"nearest"})};
     c.onkeydown=function(ev){if(ev.key==="Enter"&&!b.disabled)b.click()};
     b.onclick=function(){
       b.disabled=true;
@@ -136,7 +166,7 @@ function pick(id){
         var m=j.error==="verrouille"?"Trop d'erreurs. Ce compte est bloqué pendant "+(j.minutes||15)+" minutes.":
               j.error==="code_incorrect"?"Code incorrect. Il te reste "+j.restants+" essai"+(j.restants>1?"s":"")+".":
               j.error==="reseau"?"Connexion au serveur impossible.":"Connexion impossible.";
-        var er=p.querySelector("#lge");er.textContent=m;er.style.display="block";c.value="";b.disabled=true;c.focus();
+        var er=p.querySelector("#lge");er.textContent=m;er.style.display="block";c.value="";b.disabled=true;setArc("ga",0);c.focus();
       });
     };
   }else{
@@ -157,9 +187,9 @@ function warning(){
   o.querySelector("#bk").onclick=function(){classe(S.classe)};
 }
 function creation(){
-  var o=shell('<div class="card"><h2>Crée ton code</h2><p class="hint" style="margin-bottom:12px">4 chiffres exactement. Les codes trop faciles sont refusés : 0000, 1234, 1111, suites et répétitions.</p>'+
-  '<label for="c1">Ton code</label><input class="code" id="c1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">'+
-  '<label for="c2">Confirme ton code</label><input class="code" id="c2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">'+
+  var o=shell('<div class="card"><h2>Crée ton code</h2><p class="hint">4 chiffres exactement. Les codes trop faciles sont refusés : 0000, 1234, 1111, suites et répétitions.</p>'+
+  codeFld("c1","Ton code")+
+  codeFld("c2","Confirme ton code")+
   '<p class="msg err" id="er" style="display:none"></p><button class="btn" id="ok" disabled>Valider</button></div>');
   var c1=o.querySelector("#c1"),c2=o.querySelector("#c2"),b=o.querySelector("#ok"),er=o.querySelector("#er");
   function upd(){c1.value=c1.value.replace(/\D/g,"").slice(0,4);c2.value=c2.value.replace(/\D/g,"").slice(0,4);b.disabled=!(c1.value.length===4&&c2.value.length===4)}

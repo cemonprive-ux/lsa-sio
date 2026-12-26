@@ -54,4 +54,4 @@ Console enseignant « SIO-Prof » : https://lsa-sio-acces.cemonprive.workers.dev
 réinitialisation des codes, journaux). Sources du Worker : dossier `worker-acces/` (ne change pas le site : pas de
 `version.json` pour une modification limitée à ce dossier). Secrets `ADMIN_PASSWORD` et `HASH_SECRET` : uniquement dans
 Cloudflare, jamais dans le dépôt. Toute nouvelle page HTML du site doit inclure
-`<script src="assets/auth-gate.js?v=1"></script>` juste avant le script `app-nav.js`.
+`<script src="assets/auth-gate.js?v=2"></script>` juste avant le script `app-nav.js`.

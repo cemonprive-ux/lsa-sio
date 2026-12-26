@@ -1,4 +1,4 @@
 {
- "version": "2026-12-23.2",
- "note": "Accès personnel : chaque étudiant se connecte désormais avec son nom et un code à 4 chiffres qu'il crée lui-même."
+ "version": "2026-12-26.1",
+ "note": "Nouveau design de l'écran de connexion et de l'écran de mise à jour."
 }
