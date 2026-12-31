@@ -45,6 +45,7 @@ th{color:var(--mu);font-weight:600}
 .mu{color:var(--mu);font-size:13px}.err{color:var(--ko);min-height:20px}.ok{color:var(--ok)}
 .hide{display:none!important}
 #login{max-width:340px;margin:60px auto;padding:0 16px}
+.tps-q{margin:0 0 10px}.tps details{border-top:1px solid var(--bd);padding:9px 2px}.tps details:first-of-type{border-top:0}.tps summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}.tps summary::-webkit-details-marker{display:none}.tps summary b{flex:1;font-weight:600}.tps summary .cl{color:var(--mu);font-size:12px}.tps summary .tt{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}.tps summary:after{content:'\203A';color:var(--mu);font-size:20px;transition:transform .2s}.tps details[open] summary:after{transform:rotate(90deg)}.tps .rb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:8px 0 2px;font-size:13.5px}.tps .rb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tps .rb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--tx)}.tps .rb .bar{grid-column:1/3;height:6px;border-radius:3px;background:#eee;margin:0 0 6px;overflow:hidden}.tps .rb .bar i{display:block;height:100%;border-radius:3px;background:var(--or)}.tps .z{color:var(--mu);font-size:13px;margin-top:10px}
 </style></head><body>
 <div id="login" class="hide">
   <div class="card">
@@ -95,6 +96,7 @@ th{color:var(--mu);font-weight:600}
       </div>
     </div>
     <div class="card"><h2>Connexions</h2><div class="cnt" id="kpi"></div><div id="never" class="mu"></div></div>
+    <div class="card"><h2>Temps passé par élève et par rubrique</h2><p class="mu">Temps estimé sur la période choisie, application ouverte au premier plan. Touchez un nom pour voir le détail.</p><input id="tpQ" class="tps-q" placeholder="Rechercher un élève" autocomplete="off"><div id="tps" class="tps"></div></div>
     <div class="card"><h2>Rubriques les plus consultées</h2><div id="top"></div></div>
     <div class="card"><h2>Dernières connexions</h2><div id="last"></div></div>
   </section>
@@ -192,7 +194,22 @@ function loadJournal(){
 $("fGo").onclick=function(){loadEtat().then(loadJournal)};
 var EV={activation:"Activation du compte",connexion:"Connexion",echec:"Échec de code",verrouille:"Compte verrouillé (5 erreurs)",deconnexion_forcee:"Déconnexion forcée (autre connexion)"};
 function filtered(){var c=$("fCl").value;return DATA.eleves.filter(function(e){return!c||e.classe===c})}
+function rubOf(x){return x.rubrique||(x.page==="index.html"?"Accueil":(x.titre||x.page||"Autre"))}
+function dur(s){s=Math.round(s||0);if(s<60)return s?"< 1 min":"0 min";var m=Math.round(s/60);return m<60?m+" min":Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")}
+function renderTemps(){
+  if(!JOUR)return;var q=($("tpQ").value||"").trim().toLowerCase(),els=filtered(),S={};
+  els.forEach(function(e){S[e.id]={nom:e.nom,classe:e.classe,t:0,r:{}}});
+  JOUR.consultations.forEach(function(x){var s=S[x.student_id];if(!s)return;var k=rubOf(x),r=s.r[k]=s.r[k]||{t:0,n:0};r.t+=x.duree||0;r.n++;s.t+=x.duree||0});
+  var L=Object.keys(S).map(function(k){return S[k]}).filter(function(s){return!q||s.nom.toLowerCase().indexOf(q)>=0});
+  var A=L.filter(function(s){return s.t>0}).sort(function(a,b){return b.t-a.t||coll.compare(a.nom,b.nom)}),Z=L.filter(function(s){return!(s.t>0)}).sort(function(a,b){return coll.compare(a.nom,b.nom)});
+  var multi=!$("fCl").value&&DATA.eleves.some(function(e){return e.classe!==DATA.eleves[0].classe});
+  $("tps").innerHTML=(A.length?A.map(function(s){var ks=Object.keys(s.r).sort(function(a,b){return s.r[b].t-s.r[a].t||s.r[b].n-s.r[a].n}),mx=s.r[ks[0]].t||1;
+    return"<details><summary><b>"+esc(s.nom)+(multi?' <span class="cl">'+esc(s.classe)+"</span>":"")+'</b><span class="tt">'+dur(s.t)+"</span></summary><div class=\"rb\">"+ks.map(function(k){var r=s.r[k];return'<span class="n">'+esc(k)+'</span><span class="v">'+dur(r.t)+" · "+r.n+" ouverture"+(r.n>1?"s":"")+'</span><span class="bar"><i style="width:'+Math.max(2,Math.round(r.t/mx*100))+'%"></i></span>'}).join("")+"</div></details>"}).join(""):'<p class="mu">Aucun temps enregistré sur la période.</p>')+
+    (Z.length?'<p class="z"><b>Sans temps enregistré :</b> '+Z.map(function(s){return esc(s.nom)}).join(", ")+"</p>":"");
+}
+$("tpQ").addEventListener("input",renderTemps);
 function renderJournal(){
+  renderTemps();
   if(!JOUR)return;
   var els=filtered(),ids={};
   JOUR.connexions.forEach(function(x){if(x.type==="connexion"||x.type==="activation")ids[x.student_id]=1});
@@ -267,7 +284,9 @@ $("xl").onclick=function(){
   loadEtat().then(loadJournal).then(function(){
     var cl=$("fCl").value,els=filtered(),mm=function(s){return Math.round((s||0)/60)};
     var conn=[["Date et heure","Élève","Classe","Événement"]].concat(JOUR.connexions.map(function(x){return[fmt(x.ts),x.nom,x.classe,EV[x.type]||x.type]}));
-    var cons=[["Date et heure","Élève","Classe","Rubrique","Page","Temps passé estimé (min)"]].concat(JOUR.consultations.map(function(x){return[fmt(x.ts),x.nom,x.classe,x.titre||"",x.page,mm(x.duree)]}));
+    var cons=[["Date et heure","Élève","Classe","Rubrique","Page","Fichier","Temps passé estimé (min)"]].concat(JOUR.consultations.map(function(x){return[fmt(x.ts),x.nom,x.classe,rubOf(x),x.titre||"",x.page,mm(x.duree)]}));
+    var TR={};JOUR.consultations.forEach(function(x){var k=x.student_id+"|"+rubOf(x),r=TR[k]=TR[k]||{nom:x.nom,classe:x.classe,rub:rubOf(x),n:0,s:0};r.n++;r.s+=x.duree||0});
+    var temps=[["Élève","Classe","Rubrique","Ouvertures","Temps passé estimé (min)"]].concat(Object.keys(TR).map(function(k){return TR[k]}).filter(function(r){return!cl||r.classe===cl}).sort(function(a,b){return coll.compare(a.classe,b.classe)||coll.compare(a.nom,b.nom)||b.s-a.s}).map(function(r){return[r.nom,r.classe,r.rub,r.n,mm(r.s)]}));
     var now=DATA.maintenant;
     var comptes=[["Élève","Classe","État","Activé le","Dernière connexion","Verrouillé"]].concat(els.map(function(e){return[e.nom,e.classe,e.activated_at?"Activé":"Pas encore activé",fmt(e.activated_at),fmt(e.derniere),e.locked_until&&e.locked_until>now?"Oui":""]}));
     var S={};
@@ -277,7 +296,8 @@ $("xl").onclick=function(){
     var syn=[["Élève","Classe","Nombre de connexions","Dernière visite","Pages ouvertes","Rubriques vues","Temps passé estimé (min)"]].concat(Object.keys(S).map(function(k){return S[k]}).sort(function(a,b){return coll.compare(a.classe,b.classe)||coll.compare(a.nom,b.nom)}).map(function(s){return[s.nom,s.classe,s.n,fmt(s.last),s.c,Object.keys(s.pages).join(" ; "),mm(s.sec)]}));
     var bytes=XL.build([
       {name:"Connexions",rows:conn,widths:[18,28,10,40]},
-      {name:"Consultations",rows:cons,widths:[18,28,10,45,34,22]},
+      {name:"Temps par rubrique",rows:temps,widths:[28,10,34,12,24]},
+      {name:"Consultations",rows:cons,widths:[18,28,10,30,45,34,22]},
       {name:"Comptes",rows:comptes,widths:[28,10,20,18,18,12]},
       {name:"Synthèse",rows:syn,widths:[28,10,20,18,14,60,24]}
     ]);

@@ -54,4 +54,11 @@ Console enseignant « SIO-Prof » : https://lsa-sio-acces.cemonprive.workers.dev
 réinitialisation des codes, journaux). Sources du Worker : dossier `worker-acces/` (ne change pas le site : pas de
 `version.json` pour une modification limitée à ce dossier). Secrets `ADMIN_PASSWORD` et `HASH_SECRET` : uniquement dans
 Cloudflare, jamais dans le dépôt. Toute nouvelle page HTML du site doit inclure
-`<script src="assets/auth-gate.js?v=2"></script>` juste avant le script `app-nav.js`.
+`<script src="assets/auth-gate.js?v=3"></script>` juste avant le script `app-nav.js`.
+
+## Temps par rubrique (31/12/2026)
+
+`auth-gate.js` envoie à `/api/session` la rubrique de chaque page (`rubrique`) : « Accueil » pour `index.html`, sinon la
+catégorie (`ct`) de la ressource cliquée dans `ALL` de l'accueil, mémorisée dans `sessionStorage` (clé `lsa-rub`).
+La base D1 a une colonne `consultations.rubrique` ; la console (onglet Journaux) affiche le temps par élève et par
+rubrique et l'export Excel a une feuille « Temps par rubrique ».

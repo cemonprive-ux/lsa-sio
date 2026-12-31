@@ -178,8 +178,8 @@ async function route(req, env, url) {
     if (s.role === "prof") return json({ ok: true, role: "prof", nom: "Enseignant" });
     let vue = null;
     if (b.page) {
-      const r = await env.DB.prepare("INSERT INTO consultations (student_id, nom, classe, page, titre, ts) VALUES (?,?,?,?,?,?)")
-        .bind(s.studentId, s.nom, s.classe, clean(b.page, 120), clean(b.titre, 160), now()).run();
+      const r = await env.DB.prepare("INSERT INTO consultations (student_id, nom, classe, page, titre, rubrique, ts) VALUES (?,?,?,?,?,?,?)")
+        .bind(s.studentId, s.nom, s.classe, clean(b.page, 120), clean(b.titre, 160), clean(b.rubrique, 80) || null, now()).run();
       vue = r.meta.last_row_id;
     }
     return json({ ok: true, role: "eleve", nom: s.nom, classe: s.classe, vue });
@@ -235,7 +235,7 @@ async function route(req, env, url) {
       const from = clean(url.searchParams.get("from"), 30) || "0000", to = clean(url.searchParams.get("to"), 30) || "9999", classe = clean(url.searchParams.get("classe"), 30);
       const args = [from, to, classe, classe];
       const conn = await DB.prepare("SELECT student_id, nom, classe, ts, type FROM connexions WHERE ts >= ? AND ts <= ? AND (? = '' OR classe = ?) ORDER BY ts DESC LIMIT 20000").bind(...args).all();
-      const cons = await DB.prepare("SELECT student_id, nom, classe, page, titre, ts, duree FROM consultations WHERE ts >= ? AND ts <= ? AND (? = '' OR classe = ?) ORDER BY ts DESC LIMIT 20000").bind(...args).all();
+      const cons = await DB.prepare("SELECT student_id, nom, classe, page, titre, rubrique, ts, duree FROM consultations WHERE ts >= ? AND ts <= ? AND (? = '' OR classe = ?) ORDER BY ts DESC LIMIT 20000").bind(...args).all();
       return json({ connexions: conn.results, consultations: cons.results });
     }
     if (m === "POST" && p === "/api/prof/ajout") {
