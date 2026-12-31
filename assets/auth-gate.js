@@ -4,6 +4,17 @@
 var API="https://lsa-sio-acces.cemonprive.workers.dev";
 var KEY="lsa-sio-session",OKKEY="lsa-sio-ok",de=document.documentElement;
 var file=decodeURIComponent(location.pathname.split("/").pop()||"index.html");
+/* rubrique de la page (temps par rubrique dans la console enseignant) */
+var RK="lsa-rub",RUB=(function(){if(file==="index.html")return"Accueil";try{var o=JSON.parse(sessionStorage.getItem(RK)||"null");if(o&&o.f===file)return o.r}catch(e){}return""})();
+document.addEventListener("click",function(e){
+  var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;
+  var h=a.getAttribute("href")||"";if(/^(?:[a-z]+:|\/\/|#)/i.test(h))return;
+  var f=decodeURIComponent(h.split("#")[0].split("?")[0].split("/").pop()||"");if(!/\.html?$/i.test(f)||f===file)return;
+  var r="";
+  if(file==="index.html"){try{var L=typeof ALL!=="undefined"?ALL:[];for(var i=0;i<L.length;i++){var x=L[i];if(x&&x.h&&decodeURIComponent(String(x.h).split("#")[0].split("?")[0].split("/").pop())===f){r=x.ct||"";break}}}catch(_){}}
+  else r=RUB;
+  try{if(r)sessionStorage.setItem(RK,JSON.stringify({f:f,r:r}));else sessionStorage.removeItem(RK)}catch(_){}
+},true);
 if(!/\.html$/.test(file))file="index.html";
 
 /* Accès enseignant : jeton transmis dans le fragment par la console */
@@ -71,7 +82,7 @@ function unlock(){de.classList.remove("lsa-lock");var o=document.getElementById(
 function check(){
   var t=tok();
   if(!t){return login()}
-  post("/api/session",{token:t,page:file,titre:document.title}).then(function(j){
+  post("/api/session",{token:t,page:file,titre:document.title,rubrique:RUB}).then(function(j){
     if(j.error==="reseau"){
       var ok=0;try{ok=+localStorage.getItem(OKKEY)||0}catch(e){}
       if(Date.now()-ok<7*864e5){unlock();return}
